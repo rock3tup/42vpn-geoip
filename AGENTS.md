@@ -22,8 +22,8 @@
 - Скачиваются публичные списки (Re:filter, antifilter, GeoLite2, IPinfo, DB-IP, CDN), накладывается `config.json` и `CUSTOM-*.txt`, собирается `geoip.dat`, затем tag + GitHub Release.
 - **Важно:** push в форк может не запускать workflow. Запускать вручную:
   ```bash
-  gh workflow run build.yml -R rock3tup/roscomvpn-geoip --ref master
-  gh run list -R rock3tup/roscomvpn-geoip -L 3
+  gh workflow run build.yml -R rock3tup/42vpn-geoip --ref master
+  gh run list -R rock3tup/42vpn-geoip -L 3
   ```
 - Тег имеет формат `YYYYMMDDHHMM` (12 цифр). Не менять формат: routing-репозиторий ищет именно 12-значные теги.
 
@@ -32,9 +32,9 @@
 ```bash
 TAG=<tag>
 curl -fsSL -o /tmp/geoip.dat \
-  "https://github.com/rock3tup/roscomvpn-geoip/releases/download/${TAG}/geoip.dat"
+  "https://github.com/rock3tup/42vpn-geoip/releases/download/${TAG}/geoip.dat"
 curl -fsSL \
-  "https://github.com/rock3tup/roscomvpn-geoip/releases/download/${TAG}/geoip.dat.sha256"
+  "https://github.com/rock3tup/42vpn-geoip/releases/download/${TAG}/geoip.dat.sha256"
 shasum -a 256 /tmp/geoip.dat
 ```
 
@@ -42,10 +42,10 @@ shasum -a 256 /tmp/geoip.dat
 
 ## URL для клиентов
 
-- Предпочтительно: `https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geoip@<tag>/release/geoip.dat`
+- Предпочтительно: `https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@<tag>/release/geoip.dat`
   - Работает только если тег создан **после** сборки (сейчас так).
   - Проверить, что jsDelivr отдаёт именно новый файл, сравнив sha256 с release asset.
-- Если jsDelivr отдаёт старое: `https://github.com/rock3tup/roscomvpn-geoip/releases/download/<tag>/geoip.dat`.
+- Если jsDelivr отдаёт старое: `https://github.com/rock3tup/42vpn-geoip/releases/download/<tag>/geoip.dat`.
 - `@release` branch через jsDelivr не использовать — отдаёт 404.
 - `@master/release/...` — рабочий, но mutable (кэш до 7 суток).
 
@@ -73,4 +73,4 @@ shasum -a 256 /tmp/geoip.dat
 ## Полезное
 
 - Upstream: https://github.com/hydraponique/roscomvpn-geoip
-- Сестринские форки: `rock3tup/roscomvpn-geosite`, `rock3tup/roscomvpn-routing`.
+- Сестринские форки: `rock3tup/42vpn-geosite`, `rock3tup/42vpn-routing`.
