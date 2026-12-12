@@ -1,3 +1,6 @@
 # images.biggeek.ru
 
 213.180.193.247/32
+
+# Sberbank main site (84.252.149.206/32 missing from RU lists)
+84.252.149.206/32
